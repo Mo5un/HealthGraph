@@ -9,6 +9,7 @@ struct SettingsView: View {
     @State private var exportedData: Data?
     @State private var showShareSheet = false
     @State private var showLogoutAlert = false
+    @State private var showDeleteAccountAlert = false
     @State private var showAbout = false
     @State private var showPrivacy = false
 
@@ -165,6 +166,20 @@ struct SettingsView: View {
                     }
                 }
             }
+
+            // Delete account
+            Section {
+                Button(action: { showDeleteAccountAlert = true }) {
+                    HStack {
+                        Spacer()
+                        Label("删除账号及所有数据", systemImage: "person.crop.circle.badge.minus")
+                            .foregroundColor(.red)
+                        Spacer()
+                    }
+                }
+            } footer: {
+                Text("将永久删除该账号的所有健康档案、指标和提醒，且无法恢复。")
+            }
         }
         .listStyle(.insetGrouped)
         .navigationTitle("设置")
@@ -192,6 +207,17 @@ struct SettingsView: View {
             Button("取消", role: .cancel) {}
         } message: {
             Text("退出后需要重新进行生物认证才能访问健康数据。")
+        }
+        .alert("删除账号", isPresented: $showDeleteAccountAlert) {
+            Button("确认删除", role: .destructive) {
+                if let member = appViewModel.selectedMember {
+                    appViewModel.deleteMember(member)
+                }
+            }
+            Button("取消", role: .cancel) {}
+        } message: {
+            let name = appViewModel.selectedMember?.name ?? "该账号"
+            Text("将永久删除\(name)的所有健康数据，包括档案、指标记录和提醒。此操作不可撤销。")
         }
     }
 

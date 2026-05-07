@@ -45,12 +45,35 @@ class AppViewModel: ObservableObject {
     }
 
     func deleteMember(_ member: FamilyMember) {
-        members.removeAll { $0.id == member.id }
-        if selectedMemberId == member.id { selectedMemberId = members.first?.id }
+        let memberId = member.id
+
+        members.removeAll { $0.id == memberId }
+        if selectedMemberId == memberId { selectedMemberId = members.first?.id }
         persistence.save(members, to: "members.json")
+
+        if var records = persistence.load([HealthRecord].self, from: "records.json") {
+            records.removeAll { $0.memberId == memberId }
+            persistence.save(records, to: "records.json")
+        }
+        if var metrics = persistence.load([HealthMetric].self, from: "metrics.json") {
+            metrics.removeAll { $0.memberId == memberId }
+            persistence.save(metrics, to: "metrics.json")
+        }
+        if var reminders = persistence.load([ReminderItem].self, from: "reminders.json") {
+            reminders.removeAll { $0.memberId == memberId }
+            persistence.save(reminders, to: "reminders.json")
+        }
+
+        if members.isEmpty { resetApp() }
     }
 
     func selectMember(_ member: FamilyMember) {
         selectedMemberId = member.id
+    }
+
+    private func resetApp() {
+        hasCompletedOnboarding = false
+        isAuthenticated = false
+        UserDefaults.standard.set(false, forKey: "hasCompletedOnboarding")
     }
 }

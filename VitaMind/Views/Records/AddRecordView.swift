@@ -76,28 +76,46 @@ struct AddRecordView: View {
                 }
 
                 Section("档案图片") {
-                    // Photo picker
-                    PhotosPicker(
-                        selection: $selectedPhotos,
-                        maxSelectionCount: 5,
-                        matching: .images
-                    ) {
-                        Label("选择图片（最多5张）", systemImage: "photo.badge.plus")
-                            .foregroundColor(.blue)
-                    }
-                    .onChange(of: selectedPhotos) { items in
-                        Task {
-                            var newData: [Data] = []
-                            for item in items {
-                                if let data = try? await item.loadTransferable(type: Data.self) {
-                                    newData.append(data)
+                    HStack(spacing: 12) {
+                        PhotosPicker(
+                            selection: $selectedPhotos,
+                            maxSelectionCount: 10,
+                            matching: .images
+                        ) {
+                            Label("从相册选择", systemImage: "photo.on.rectangle")
+                                .font(.system(size: 15))
+                                .foregroundColor(.blue)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 10)
+                                .background(Color.blue.opacity(0.08))
+                                .cornerRadius(10)
+                        }
+                        .onChange(of: selectedPhotos) { items in
+                            Task {
+                                var newData: [Data] = []
+                                for item in items {
+                                    if let data = try? await item.loadTransferable(type: Data.self) {
+                                        newData.append(data)
+                                    }
+                                }
+                                await MainActor.run {
+                                    imageDataList = newData
                                 }
                             }
-                            await MainActor.run {
-                                imageDataList = newData
-                            }
                         }
+
+                        Button(action: { showCamera = true }) {
+                            Label("拍照上传", systemImage: "camera")
+                                .font(.system(size: 15))
+                                .foregroundColor(.blue)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 10)
+                                .background(Color.blue.opacity(0.08))
+                                .cornerRadius(10)
+                        }
+                        .buttonStyle(PlainButtonStyle())
                     }
+                    .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
 
                     if !imageDataList.isEmpty {
                         ScrollView(.horizontal, showsIndicators: false) {
@@ -205,6 +223,12 @@ struct AddRecordView: View {
             }
             .alert("请填写档案名称", isPresented: $showValidationError) {
                 Button("确定", role: .cancel) {}
+            }
+            .fullScreenCover(isPresented: $showCamera) {
+                CameraMultiCaptureView { images in
+                    let newData = images.compactMap { $0.jpegData(compressionQuality: 0.85) }
+                    imageDataList.append(contentsOf: newData)
+                }
             }
         }
     }

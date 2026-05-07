@@ -1,0 +1,33 @@
+name: VitaMind
+options:
+  bundleIdPrefix: com.vitamind
+  deploymentTarget:
+    iOS: "16.0"
+  language: swift
+  xcodeVersion: "16"
+targets:
+  VitaMind:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: VitaMind
+    info:
+      path: VitaMind/Info.plist
+      properties:
+        CFBundleDisplayName: 知愈
+        UILaunchScreen: {}
+        NSCameraUsageDescription: 用于扫描健康档案文件
+        NSPhotoLibraryUsageDescription: 用于选择健康档案图片
+        NSFaceIDUsageDescription: 用于保护您的健康数据安全
+        NSSpeechRecognitionUsageDescription: 用于语音输入健康数据
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+        UIUserInterfaceStyle: Automatic
+    settings:
+      base:
+        SWIFT_VERSION: "5.10"
+        DEVELOPMENT_TEAM: ""
+        PRODUCT_BUNDLE_IDENTIFIER: com.vitamind.familyhealth
+        INFOPLIST_FILE: VitaMind/Info.plist

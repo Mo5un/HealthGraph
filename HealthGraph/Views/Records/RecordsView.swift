@@ -3,6 +3,7 @@ import SwiftUI
 struct RecordsView: View {
     let memberId: UUID
     @StateObject private var viewModel: RecordsViewModel
+    @EnvironmentObject var appViewModel: AppViewModel
     @State private var showAddRecord = false
     @State private var showTrend = false
 
@@ -114,7 +115,7 @@ struct RecordsView: View {
                 .padding(.trailing, 20)
                 .padding(.bottom, 24)
             }
-            .navigationTitle("健康档案")
+            .navigationTitle(appViewModel.selectedMember.map { "\($0.name)的档案" } ?? "健康档案")
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button(action: { showTrend = true }) {

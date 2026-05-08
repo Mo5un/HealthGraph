@@ -15,18 +15,21 @@ struct MainTabView: View {
                         .tag(0)
 
                     RecordsView(memberId: memberId)
+                        .id(memberId)
                         .tabItem {
                             Label("档案", systemImage: "doc.text.fill")
                         }
                         .tag(1)
 
                     MetricsView(memberId: memberId)
+                        .id(memberId)
                         .tabItem {
                             Label("指标", systemImage: "chart.xyaxis.line")
                         }
                         .tag(2)
 
                     AIChatView(memberId: memberId)
+                        .id(memberId)
                         .tabItem {
                             Label("AI问答", systemImage: "bubble.left.and.bubble.right.fill")
                         }

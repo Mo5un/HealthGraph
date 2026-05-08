@@ -4,6 +4,7 @@ import Charts
 struct MetricsView: View {
     let memberId: UUID
     @StateObject private var viewModel: MetricsViewModel
+    @EnvironmentObject var appViewModel: AppViewModel
     @State private var showAddMetric = false
     @State private var selectedMetricType: HealthMetric.MetricType?
 
@@ -33,7 +34,7 @@ struct MetricsView: View {
                 .padding(.bottom, 24)
             }
             .background(Color(.systemGroupedBackground))
-            .navigationTitle("健康指标")
+            .navigationTitle(appViewModel.selectedMember.map { "\($0.name)的指标" } ?? "健康指标")
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button(action: { showAddMetric = true }) {

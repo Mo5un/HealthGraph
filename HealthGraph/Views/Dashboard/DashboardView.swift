@@ -173,18 +173,31 @@ struct DashboardView: View {
     }
 
     func remindersSection(vm: RemindersViewModel) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Label("待办提醒", systemImage: "bell.fill")
-                .font(.system(size: 16, weight: .semibold))
+        let todayItems = (vm.todayPendingReminders + vm.todayCompletedReminders)
+            .sorted { $0.time < $1.time }
 
-            if vm.reminders.isEmpty {
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Label("待办提醒", systemImage: "bell.fill")
+                    .font(.system(size: 16, weight: .semibold))
+                Spacer()
+                if !todayItems.isEmpty {
+                    let done = vm.todayCompletedReminders.count
+                    let total = todayItems.count
+                    Text("\(done)/\(total)")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundColor(done == total ? .green : .secondary)
+                }
+            }
+
+            if todayItems.isEmpty {
                 HStack {
                     Spacer()
                     VStack(spacing: 8) {
-                        Image(systemName: "bell.slash")
+                        Image(systemName: "checkmark.circle")
                             .font(.system(size: 32))
-                            .foregroundColor(.orange.opacity(0.5))
-                        Text("还没有提醒事项")
+                            .foregroundColor(.orange.opacity(0.4))
+                        Text("今日暂无待办")
                             .font(.system(size: 14))
                             .foregroundColor(.secondary)
                     }
@@ -192,9 +205,19 @@ struct DashboardView: View {
                     Spacer()
                 }
             } else {
-                VStack(spacing: 8) {
-                    ForEach(vm.reminders.prefix(3)) { reminder in
-                        ReminderRowMini(reminder: reminder)
+                VStack(spacing: 4) {
+                    ForEach(todayItems) { reminder in
+                        CheckableReminderRowMini(
+                            reminder: reminder,
+                            isCompleted: reminder.isCompletedToday
+                        ) {
+                            withAnimation(.spring(response: 0.35)) {
+                                vm.markCompleted(reminder)
+                            }
+                        }
+                        if reminder.id != todayItems.last?.id {
+                            Divider().padding(.leading, 68)
+                        }
                     }
                 }
             }
@@ -386,6 +409,49 @@ struct ReminderRowMini: View {
                 .foregroundColor(reminder.isActive ? .blue : .secondary)
         }
         .padding(.vertical, 4)
+    }
+}
+
+struct CheckableReminderRowMini: View {
+    let reminder: ReminderItem
+    let isCompleted: Bool
+    let onComplete: () -> Void
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Button(action: onComplete) {
+                Image(systemName: isCompleted ? "checkmark.circle.fill" : "circle")
+                    .font(.system(size: 24))
+                    .foregroundColor(isCompleted ? .green : .orange)
+                    .animation(.spring(response: 0.3), value: isCompleted)
+            }
+            .buttonStyle(PlainButtonStyle())
+            .disabled(isCompleted)
+
+            ZStack {
+                RoundedRectangle(cornerRadius: 8)
+                    .fill((isCompleted ? Color.green : Color.orange).opacity(0.12))
+                    .frame(width: 36, height: 36)
+                Image(systemName: reminder.type.icon)
+                    .font(.system(size: 16))
+                    .foregroundColor(isCompleted ? .green : .orange)
+            }
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(reminder.title)
+                    .font(.system(size: 14, weight: .medium))
+                    .strikethrough(isCompleted, color: .secondary)
+                    .foregroundColor(isCompleted ? .secondary : .primary)
+                    .lineLimit(1)
+                Text(reminder.time, style: .time)
+                    .font(.system(size: 12))
+                    .foregroundColor(.secondary)
+            }
+
+            Spacer()
+        }
+        .padding(.vertical, 6)
+        .contentShape(Rectangle())
     }
 }
 

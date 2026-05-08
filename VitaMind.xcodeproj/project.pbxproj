@@ -27,6 +27,8 @@
 		89F2EC0A75D6C668857C8550 /* RecordsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63E1B8C316C4FE7CBC85CA27 /* RecordsView.swift */; };
 		8F41F685600493C844CCD8E0 /* AddRecordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13F00190A362F2E8CBF80DA /* AddRecordView.swift */; };
 		C4D8E912A07F3B561E29FD85 /* CameraMultiCaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5E9F023B18A4C672F3A0E96 /* CameraMultiCaptureView.swift */; };
+		E1A2B3C4D5E6F7A8B9C0D1E2 /* RecordTrendView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A3B4C5D6E7F8A9B0C1D2E3 /* RecordTrendView.swift */; };
+		A1B2C3D4E5F6A7B8C9D0E1F2 /* RecordTrendViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F6A7B8C9D0E1F2A3 /* RecordTrendViewModel.swift */; };
 		9524025FAE51B3348D5BE18D /* RecordDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD70E1903F4589A125CC7CD4 /* RecordDetailView.swift */; };
 		9731FDF13C376A73549A7993 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 77673B45C1A875ECB9BE430D /* Assets.xcassets */; };
 		9FD6A211AE0BCA9B7E0AD3C3 /* ReminderItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6440D04B4607D7FDA20ABE2 /* ReminderItem.swift */; };
@@ -81,6 +83,8 @@
 		CEA9CD8386ACFEE0F19CFC56 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		D13F00190A362F2E8CBF80DA /* AddRecordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddRecordView.swift; sourceTree = "<group>"; };
 		D5E9F023B18A4C672F3A0E96 /* CameraMultiCaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraMultiCaptureView.swift; sourceTree = "<group>"; };
+		F2A3B4C5D6E7F8A9B0C1D2E3 /* RecordTrendView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordTrendView.swift; sourceTree = "<group>"; };
+		B2C3D4E5F6A7B8C9D0E1F2A3 /* RecordTrendViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordTrendViewModel.swift; sourceTree = "<group>"; };
 		D4D408F7451302911B379DF4 /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
 		D5F2EEDABBE9C05D983065B3 /* AIChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIChatView.swift; sourceTree = "<group>"; };
 		D6440D04B4607D7FDA20ABE2 /* ReminderItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderItem.swift; sourceTree = "<group>"; };
@@ -173,6 +177,7 @@
 				8DCD6024E173BC5F9C130400 /* MembersViewModel.swift */,
 				F5B5D1D04925CF2B9EC9E984 /* MetricsViewModel.swift */,
 				749B32694B7D98C0E59ACBAC /* RecordsViewModel.swift */,
+				B2C3D4E5F6A7B8C9D0E1F2A3 /* RecordTrendViewModel.swift */,
 				0070EBF99B857373036AD3F4 /* RemindersViewModel.swift */,
 			);
 			path = ViewModels;
@@ -267,6 +272,7 @@
 			children = (
 				D13F00190A362F2E8CBF80DA /* AddRecordView.swift */,
 				D5E9F023B18A4C672F3A0E96 /* CameraMultiCaptureView.swift */,
+				F2A3B4C5D6E7F8A9B0C1D2E3 /* RecordTrendView.swift */,
 				FD70E1903F4589A125CC7CD4 /* RecordDetailView.swift */,
 				63E1B8C316C4FE7CBC85CA27 /* RecordsView.swift */,
 			);
@@ -350,6 +356,8 @@
 				BE2FED5012ACDEFD030503AE /* AddMetricView.swift in Sources */,
 				8F41F685600493C844CCD8E0 /* AddRecordView.swift in Sources */,
 				C4D8E912A07F3B561E29FD85 /* CameraMultiCaptureView.swift in Sources */,
+				E1A2B3C4D5E6F7A8B9C0D1E2 /* RecordTrendView.swift in Sources */,
+				A1B2C3D4E5F6A7B8C9D0E1F2 /* RecordTrendViewModel.swift in Sources */,
 				ACB1DF8FE6BB2B7AE16760A5 /* AddReminderView.swift in Sources */,
 				34507B01416649393C3C7162 /* AppViewModel.swift in Sources */,
 				FE400969F58EC281975D2771 /* AuthService.swift in Sources */,

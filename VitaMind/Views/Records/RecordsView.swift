@@ -4,6 +4,7 @@ struct RecordsView: View {
     let memberId: UUID
     @StateObject private var viewModel: RecordsViewModel
     @State private var showAddRecord = false
+    @State private var showTrend = false
 
     init(memberId: UUID) {
         self.memberId = memberId
@@ -114,6 +115,17 @@ struct RecordsView: View {
                 .padding(.bottom, 24)
             }
             .navigationTitle("健康档案")
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button(action: { showTrend = true }) {
+                        Image(systemName: "chart.xyaxis.line")
+                    }
+                    .disabled(viewModel.records.filter { !$0.extractedItems.isEmpty }.count < 2)
+                }
+            }
+            .sheet(isPresented: $showTrend) {
+                RecordTrendView(records: viewModel.records)
+            }
             .sheet(isPresented: $showAddRecord) {
                 AddRecordView(memberId: memberId) { record in
                     viewModel.saveRecord(record)

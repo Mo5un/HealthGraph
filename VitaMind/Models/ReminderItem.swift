@@ -11,6 +11,12 @@ struct ReminderItem: Identifiable, Codable {
     var notes: String
     var createdAt: Date = Date()
     var medication: MedicationInfo?
+    var lastCompletedDate: Date? = nil
+
+    var isCompletedToday: Bool {
+        guard let d = lastCompletedDate else { return false }
+        return Calendar.current.isDateInToday(d)
+    }
 
     enum ReminderType: String, Codable, CaseIterable {
         case medication = "用药提醒"

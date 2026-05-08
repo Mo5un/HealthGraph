@@ -45,6 +45,12 @@ class RemindersViewModel: ObservableObject {
         saveReminder(updated)
     }
 
+    func markCompleted(_ reminder: ReminderItem) {
+        var updated = reminder
+        updated.lastCompletedDate = Date()
+        saveReminder(updated)
+    }
+
     var todayReminders: [ReminderItem] {
         let calendar = Calendar.current
         return reminders.filter { reminder in
@@ -62,6 +68,16 @@ class RemindersViewModel: ObservableObject {
                 return calendar.isDateInToday(reminder.time)
             }
         }
+    }
+
+    var todayPendingReminders: [ReminderItem] {
+        todayReminders.filter { $0.isActive && !$0.isCompletedToday }
+            .sorted { $0.time < $1.time }
+    }
+
+    var todayCompletedReminders: [ReminderItem] {
+        todayReminders.filter { $0.isCompletedToday }
+            .sorted { $0.time < $1.time }
     }
 
     var upcomingReminders: [ReminderItem] {

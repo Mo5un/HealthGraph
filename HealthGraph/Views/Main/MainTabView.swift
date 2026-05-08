@@ -101,12 +101,6 @@ struct MoreView: View {
                         Label("家庭成员管理", systemImage: "person.3.fill")
                     }
                     if let memberId = appViewModel.selectedMemberId {
-                        NavigationLink(destination: RemindersView(memberId: memberId).id(memberId)) {
-                            Label(
-                                appViewModel.selectedMember.map { "\($0.name)的待办" } ?? "待办事项",
-                                systemImage: "bell.fill"
-                            )
-                        }
                         NavigationLink(destination: ReportsView(memberId: memberId)) {
                             Label("健康报告", systemImage: "doc.richtext.fill")
                         }

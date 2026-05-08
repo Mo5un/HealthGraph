@@ -155,7 +155,7 @@ struct CameraMultiCaptureView: View {
                 .foregroundColor(.secondary)
             Text("需要相机权限")
                 .font(.title3.bold())
-            Text("请前往设置 → 知愈 → 相机，开启权限后重试。")
+            Text("请前往设置 → 脉络 → 相机，开启权限后重试。")
                 .font(.body)
                 .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)

@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct VitaMindApp: App {
+struct HealthGraphApp: App {
     @StateObject private var appViewModel = AppViewModel()
 
     var body: some Scene {

@@ -1,21 +1,21 @@
-name: VitaMind
+name: HealthGraph
 options:
-  bundleIdPrefix: com.vitamind
+  bundleIdPrefix: com.healthgraph
   deploymentTarget:
     iOS: "16.0"
   language: swift
   xcodeVersion: "16"
 targets:
-  VitaMind:
+  HealthGraph:
     type: application
     platform: iOS
     deploymentTarget: "16.0"
     sources:
-      - path: VitaMind
+      - path: HealthGraph
     info:
-      path: VitaMind/Info.plist
+      path: HealthGraph/Info.plist
       properties:
-        CFBundleDisplayName: 知愈
+        CFBundleDisplayName: 脉络
         UILaunchScreen: {}
         NSCameraUsageDescription: 用于扫描健康档案文件
         NSPhotoLibraryUsageDescription: 用于选择健康档案图片
@@ -29,5 +29,5 @@ targets:
       base:
         SWIFT_VERSION: "5.10"
         DEVELOPMENT_TEAM: ""
-        PRODUCT_BUNDLE_IDENTIFIER: com.vitamind.familyhealth
-        INFOPLIST_FILE: VitaMind/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.healthgraph.familyhealth
+        INFOPLIST_FILE: HealthGraph/Info.plist

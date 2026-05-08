@@ -15,7 +15,7 @@
 		2BD3FB4CE950E91AEFED6D13 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 078E1806B92E2C310C85A120 /* SettingsView.swift */; };
 		3435D6C47B7FEFE1A0DDB470 /* RemindersViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0070EBF99B857373036AD3F4 /* RemindersViewModel.swift */; };
 		34507B01416649393C3C7162 /* AppViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 755137125F33EDD80FB738BE /* AppViewModel.swift */; };
-		37543464493B5EB73F0DC1E2 /* VitaMindApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64707EF2EC1928708AA1B228 /* VitaMindApp.swift */; };
+		37543464493B5EB73F0DC1E2 /* HealthGraphApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64707EF2EC1928708AA1B228 /* HealthGraphApp.swift */; };
 		449C22192E82BFE0F1511DEE /* OCRService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68C76B252CB59463E0B89B2C /* OCRService.swift */; };
 		5FD5A383108ECC2114D2F92E /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 559490D1C1197F15BD48E64A /* MainTabView.swift */; };
 		69F80E0836EB60522432C3B4 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58D7029C5486016C4B64FDE1 /* DashboardView.swift */; };
@@ -60,7 +60,7 @@
 		559490D1C1197F15BD48E64A /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 		58D7029C5486016C4B64FDE1 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		63E1B8C316C4FE7CBC85CA27 /* RecordsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordsView.swift; sourceTree = "<group>"; };
-		64707EF2EC1928708AA1B228 /* VitaMindApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VitaMindApp.swift; sourceTree = "<group>"; };
+		64707EF2EC1928708AA1B228 /* HealthGraphApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthGraphApp.swift; sourceTree = "<group>"; };
 		68C76B252CB59463E0B89B2C /* OCRService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OCRService.swift; sourceTree = "<group>"; };
 		74508107EBEE458D11996B20 /* Medication.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Medication.swift; sourceTree = "<group>"; };
 		749B32694B7D98C0E59ACBAC /* RecordsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordsViewModel.swift; sourceTree = "<group>"; };
@@ -75,7 +75,7 @@
 		9C50AB109B6EC396AC993B38 /* MetricChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricChartView.swift; sourceTree = "<group>"; };
 		9D2DB0149031DF414C6C1E89 /* MembersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MembersView.swift; sourceTree = "<group>"; };
 		9FB6FE6675242BC6747C1CCD /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
-		A89B856B91B21A8BFA360156 /* VitaMind.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = VitaMind.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A89B856B91B21A8BFA360156 /* HealthGraph.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = HealthGraph.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B0AA1BA0AD436ECAA28D5D81 /* AddMemberView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddMemberView.swift; sourceTree = "<group>"; };
 		B75BB61B612531A18D3E22F0 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		C536F5F7E151057092A541A4 /* AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthView.swift; sourceTree = "<group>"; };
@@ -124,7 +124,7 @@
 		41D9FDE6C990C894932584C6 = {
 			isa = PBXGroup;
 			children = (
-				74A57A2926DE388472837957 /* VitaMind */,
+				74A57A2926DE388472837957 /* HealthGraph */,
 				E27535B28DFD632436D82FFB /* Products */,
 			);
 			sourceTree = "<group>";
@@ -138,11 +138,11 @@
 			path = Reminders;
 			sourceTree = "<group>";
 		};
-		74A57A2926DE388472837957 /* VitaMind */ = {
+		74A57A2926DE388472837957 /* HealthGraph */ = {
 			isa = PBXGroup;
 			children = (
 				77673B45C1A875ECB9BE430D /* Assets.xcassets */,
-				64707EF2EC1928708AA1B228 /* VitaMindApp.swift */,
+				64707EF2EC1928708AA1B228 /* HealthGraphApp.swift */,
 				7C6A04C74BE107881140DA4A /* Info.plist */,
 				E8889A161A3880E488DACC96 /* Models */,
 				D4D53E8BB2DA6A06043CADC9 /* Preview Content */,
@@ -150,7 +150,7 @@
 				A04FB6C11E76275422BE3F70 /* ViewModels */,
 				AEBC88911FCC4FE87EACEBBD /* Views */,
 			);
-			path = VitaMind;
+			path = HealthGraph;
 			sourceTree = "<group>";
 		};
 		7A457173ED222298C7C1FB77 /* Settings */ = {
@@ -221,7 +221,7 @@
 		E27535B28DFD632436D82FFB /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A89B856B91B21A8BFA360156 /* VitaMind.app */,
+				A89B856B91B21A8BFA360156 /* HealthGraph.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -282,9 +282,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		34733891DCC9AD9C8F3E3DA4 /* VitaMind */ = {
+		34733891DCC9AD9C8F3E3DA4 /* HealthGraph */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 6A90E6AF003850A41FF3BA81 /* Build configuration list for PBXNativeTarget "VitaMind" */;
+			buildConfigurationList = 6A90E6AF003850A41FF3BA81 /* Build configuration list for PBXNativeTarget "HealthGraph" */;
 			buildPhases = (
 				49FB7B2A66D27B8B7E05CC9F /* Sources */,
 				0D14D7E01638EBBA3CD0DD6B /* Resources */,
@@ -293,11 +293,11 @@
 			);
 			dependencies = (
 			);
-			name = VitaMind;
+			name = HealthGraph;
 			packageProductDependencies = (
 			);
-			productName = VitaMind;
-			productReference = A89B856B91B21A8BFA360156 /* VitaMind.app */;
+			productName = HealthGraph;
+			productReference = A89B856B91B21A8BFA360156 /* HealthGraph.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -314,7 +314,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 7FCBAD8A4FD1F6E9D8C37948 /* Build configuration list for PBXProject "VitaMind" */;
+			buildConfigurationList = 7FCBAD8A4FD1F6E9D8C37948 /* Build configuration list for PBXProject "HealthGraph" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -328,7 +328,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				34733891DCC9AD9C8F3E3DA4 /* VitaMind */,
+				34733891DCC9AD9C8F3E3DA4 /* HealthGraph */,
 			);
 		};
 /* End PBXProject section */
@@ -364,7 +364,7 @@
 				F9CC21720E472D4465702A83 /* AuthView.swift in Sources */,
 				69F80E0836EB60522432C3B4 /* DashboardView.swift in Sources */,
 				6A1E2235883891E873B00E33 /* FamilyMember.swift in Sources */,
-				37543464493B5EB73F0DC1E2 /* VitaMindApp.swift in Sources */,
+				37543464493B5EB73F0DC1E2 /* HealthGraphApp.swift in Sources */,
 				EF4527FDE6467716EDCD25D4 /* HealthMetric.swift in Sources */,
 				D161DC16C464D1B23E2C7228 /* HealthRecord.swift in Sources */,
 				5FD5A383108ECC2114D2F92E /* MainTabView.swift in Sources */,
@@ -519,13 +519,13 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				DEVELOPMENT_TEAM = "";
-				INFOPLIST_FILE = VitaMind/Info.plist;
+				INFOPLIST_FILE = HealthGraph/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.vitamind.familyhealth;
+				PRODUCT_BUNDLE_IDENTIFIER = com.healthgraph.familyhealth;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.10;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -538,13 +538,13 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				DEVELOPMENT_TEAM = "";
-				INFOPLIST_FILE = VitaMind/Info.plist;
+				INFOPLIST_FILE = HealthGraph/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.vitamind.familyhealth;
+				PRODUCT_BUNDLE_IDENTIFIER = com.healthgraph.familyhealth;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.10;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -554,7 +554,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		6A90E6AF003850A41FF3BA81 /* Build configuration list for PBXNativeTarget "VitaMind" */ = {
+		6A90E6AF003850A41FF3BA81 /* Build configuration list for PBXNativeTarget "HealthGraph" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				62ADBE25D75637DA11DE7C2F /* Debug */,
@@ -563,7 +563,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		7FCBAD8A4FD1F6E9D8C37948 /* Build configuration list for PBXProject "VitaMind" */ = {
+		7FCBAD8A4FD1F6E9D8C37948 /* Build configuration list for PBXProject "HealthGraph" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				1167678800F0299F799FFFE6 /* Debug */,

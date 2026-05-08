@@ -203,7 +203,6 @@ struct CameraPreviewView: UIViewRepresentable {
 
 // MARK: - Camera Controller
 
-@MainActor
 class CameraController: NSObject, ObservableObject {
     let previewLayer = AVCaptureVideoPreviewLayer()
     private let session = AVCaptureSession()

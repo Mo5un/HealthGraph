@@ -357,25 +357,21 @@ struct TrendDetailView: View {
                     }
                 }
                 .chartOverlay { proxy in
-                    GeometryReader { geo in
-                        Rectangle().fill(.clear).contentShape(Rectangle())
-                            .gesture(DragGesture(minimumDistance: 0)
-                                .onChanged { value in
-                                    let origin = geo[proxy.plotFrame!].origin
-                                    let x = value.location.x - origin.x
-                                    if let date: Date = proxy.value(atX: x) {
-                                        selectedPoint = displayed.min(by: {
-                                            abs($0.date.timeIntervalSince(date)) < abs($1.date.timeIntervalSince(date))
-                                        })
-                                    }
+                    Rectangle().fill(.clear).contentShape(Rectangle())
+                        .gesture(DragGesture(minimumDistance: 0)
+                            .onChanged { value in
+                                if let date: Date = proxy.value(atX: value.location.x) {
+                                    selectedPoint = displayed.min(by: {
+                                        abs($0.date.timeIntervalSince(date)) < abs($1.date.timeIntervalSince(date))
+                                    })
                                 }
-                                .onEnded { _ in
-                                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-                                        withAnimation { selectedPoint = nil }
-                                    }
+                            }
+                            .onEnded { _ in
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                                    withAnimation { selectedPoint = nil }
                                 }
-                            )
-                    }
+                            }
+                        )
                 }
 
                 // Selected point callout

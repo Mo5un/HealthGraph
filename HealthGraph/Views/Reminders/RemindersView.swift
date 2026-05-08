@@ -3,6 +3,7 @@ import SwiftUI
 struct RemindersView: View {
     let memberId: UUID
     @StateObject private var viewModel: RemindersViewModel
+    @EnvironmentObject var appViewModel: AppViewModel
     @State private var showAddReminder = false
     @State private var showCompletedSection = false
     @State private var notificationDenied = false
@@ -115,7 +116,7 @@ struct RemindersView: View {
                 }
             }
             .listStyle(.insetGrouped)
-            .navigationTitle("待办事项")
+            .navigationTitle(appViewModel.selectedMember.map { "\($0.name)的待办" } ?? "待办事项")
 
             // FAB
             Button(action: { showAddReminder = true }) {
